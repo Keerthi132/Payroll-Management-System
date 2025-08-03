@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Employee</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h2>Add Employee</h2>
+  <form id="employeeForm">
+    <label>Name: <input type="text" name="name" required></label><br>
+    <label>Department: <input type="text" name="department" required></label><br>
+    <label>Join Date: <input type="date" name="join_date" required></label><br>
+    <button type="submit">Submit</button>
+  </form>
+  <script>
+  document.getElementById("employeeForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+
+    const res = await fetch("/api/employees", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    if (res.ok) {
+      alert("Employee added successfully!");
+      window.location.href = "index.html"; 
+    } else {
+      alert("Failed to add employee.");
+    }
+  });
+  </script>
+
+</body>
+</html>

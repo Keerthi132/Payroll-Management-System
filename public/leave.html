@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Leave</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h2>Add Leave</h2>
+  <form id="leaveForm">
+    <label>Employee ID: <input type="number" name="emp_id" required></label><br>
+    <label>Leave Type: <input type="text" name="leave_type" required></label><br>
+    <label>Leave Days: <input type="number" name="leave_days" required></label><br>
+    <label>Leave Date: <input type="date" name="leave_date" required></label><br>
+    <button type="submit">Submit</button>
+  </form>
+  <script>
+  document.getElementById("leaveForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+
+    const res = await fetch("/api/leave", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    if (res.ok) {
+      alert("Leave record added successfully!");
+      window.location.href = "index.html"; 
+    } else {
+      alert("Failed to add leave.");
+    }
+  });
+</script>
+
+</body>
+</html>

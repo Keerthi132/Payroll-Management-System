@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>View Employees</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h2>Employee List</h2>
+  <table id="employeeTable" border="1" cellpadding="8" style="margin:auto"></table>
+
+  <script>
+    async function loadEmployees() {
+      const res = await fetch("/api/employees/all");
+      const data = await res.json();
+      const table = document.getElementById("employeeTable");
+      table.innerHTML = "<tr><th>ID</th><th>Name</th><th>Department</th><th>Join Date</th></tr>";
+      data.forEach(emp => {
+        table.innerHTML += `<tr>
+          <td>${emp.emp_id}</td>
+          <td>${emp.name}</td>
+          <td>${emp.department}</td>
+          <td>${emp.join_date}</td>
+        </tr>`;
+      });
+    }
+    loadEmployees();
+  </script>
+</body>
+</html>

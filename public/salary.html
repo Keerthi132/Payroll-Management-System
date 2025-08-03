@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Salary</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h2>Add Salary</h2>
+  <form id="salaryForm">
+    <label>Employee ID: <input type="number" name="emp_id" required></label><br>
+    <label>Base Salary: <input type="number" name="base_salary" required></label><br>
+    <label>Bonus: <input type="number" name="bonus" required></label><br>
+    <label>Deductions: <input type="number" name="deductions" required></label><br>
+    <label>Pay Date: <input type="date" name="pay_date" required></label><br>
+    <button type="submit">Submit</button>
+  </form>
+  <script>
+    document.getElementById("salaryForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData.entries());
+      data.base_salary = parseFloat(data.base_salary);
+      data.bonus = parseFloat(data.bonus);
+      data.deductions = parseFloat(data.deductions);
+      const res = await fetch("/api/salary", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+      alert("Salary record added successfully!");
+      window.location.href = "index.html"; 
+    } else {
+      alert("Failed to add salary.");
+    }
+    });
+  </script>
+</body>
+</html>

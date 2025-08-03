@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>View Salaries</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h2>Salary Records</h2>
+  <table id="salaryTable" border="1" cellpadding="8" style="margin:auto"></table>
+
+  <script>
+    async function loadSalaries() {
+      const res = await fetch("/api/salary/all");
+      const data = await res.json();
+      const table = document.getElementById("salaryTable");
+      table.innerHTML = "<tr><th>ID</th><th>Emp ID</th><th>Base</th><th>Bonus</th><th>Deductions</th><th>Net</th><th>Pay Date</th></tr>";
+      data.forEach(s => {
+        table.innerHTML += `<tr>
+          <td>${s.salary_id}</td>
+          <td>${s.emp_id}</td>
+          <td>${s.base_salary}</td>
+          <td>${s.bonus}</td>
+          <td>${s.deductions}</td>
+          <td>${s.net_salary}</td>
+          <td>${s.pay_date}</td>
+        </tr>`;
+      });
+    }
+    loadSalaries();
+  </script>
+</body>
+</html>
